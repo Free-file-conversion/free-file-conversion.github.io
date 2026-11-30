@@ -140,7 +140,7 @@
             position: relative;
             z-index: 1;
         }
-
+/*lemme cook with ts*/ 
         .settings-header {
             text-align: center;
             font-size: 2rem;
@@ -175,6 +175,26 @@
             outline: none;
             border-color: #21FFFC;
         }
+        #searchBar {
+    display: block;
+    width: 80%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: black;
+    color: #21FFFC;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-size: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+#searchBar:focus {
+    outline: none;
+    border-color: #21FFFC;
+    box-shadow: 0 0 15px #21FFFC;
+}
     </style>
 </head>
 <body>
@@ -190,7 +210,12 @@
         <h1>Games by MINI MAFIA!!!</h1>
         <p class="fancyfancyahh">I will work on this in a second</p>
         <br>
-        <div id="links"></div>
+<input type="search" id="searchBar"
+       placeholder="Sudeep in the Hood"
+       aria-label="Sudeep in the Hood"
+       oninput="searchGames()">
+
+<div id="links"></div>
     </div>
 
 
@@ -342,7 +367,7 @@
                 grid.appendChild(card);
             });
 
-            // Restore saved cloak on page load
+            // help fvmvkoefmvoefmvfrmvojrf
             const savedTitle = localStorage.getItem("cloakTitle");
             const savedIcon = localStorage.getItem("cloakIcon");
             if (savedTitle) {
@@ -375,7 +400,22 @@
             }
         }
 
-        loadGmsJson();
+        function searchGames() {
+    let search = document.getElementById("searchBar").value.toLowerCase().trim();
+    let games = document.querySelectorAll("#links a");
+
+    for (let game of games) {
+        let name = game.textContent.toLowerCase();
+
+        if (name.includes(search)) {
+            game.style.display = "flex";
+        } else {
+            game.style.display = "none";
+        }
+    }
+}
+
+loadGmsJson().then(searchGames);
     </script>
     <script>                
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
