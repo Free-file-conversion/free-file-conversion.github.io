@@ -208,7 +208,7 @@
     
     <div id="games-view">
         <h1>Games by MINI MAFIA!!!</h1>
-        <p class="fancyfancyahh">Motocross hero when?</p>
+        <p class="fancyfancyahh">Where do these game sites be getting all their games?</p>
         <br>
 <input type="search" id="searchBar"
        placeholder="Search..."
@@ -320,14 +320,11 @@
             document.title = title;
             const favicon = document.getElementById("favicon");
             favicon.href = icon;
-
-            
+     
             localStorage.setItem("cloakTitle", title);
             localStorage.setItem("cloakIcon", icon);
             localStorage.setItem("cloakId", id);
 
-          
-            
             document.querySelectorAll(".cloak-card").forEach(card => {
                 card.classList.remove("selected");
                 if (card.dataset.id === id) {
@@ -368,7 +365,6 @@
                 grid.appendChild(card);
             });
 
-            // sudipgetloveletterfromfish.cuza16.ro
             const savedTitle = localStorage.getItem("cloakTitle");
             const savedIcon = localStorage.getItem("cloakIcon");
             if (savedTitle) {
